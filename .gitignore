@@ -1,0 +1,8 @@
+# Your own data files stay on your computer
+case_mapping.json
+*.nii.gz
+*.xlsx
+*.contrastr
+.env
+.firebase/
+.DS_Store

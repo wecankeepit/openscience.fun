@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>openscience.fun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <span class="logo">open<span class="logo-accent">science</span>.fun</span>
+    </div>
+    <div class="header-right"></div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Step 1: Case Search -->
+    <section class="step" id="step-search">
+      <div class="step-header">
+        <span class="step-number">1</span>
+        <h2>Select</h2>
+      </div>
+      <p class="step-desc"></p>
+
+      <div class="search-container">
+        <input
+          type="text"
+          id="case-search"
+          class="search-input"
+          placeholder="Type to filter cases..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <div class="search-stats" id="search-stats"></div>
+      </div>
+
+      <div class="case-list-container">
+        <div class="case-list" id="case-list"></div>
+      </div>
+
+      <div class="selected-case" id="selected-case" style="display:none">
+        <div class="selected-case-header">Selected case</div>
+        <div class="selected-case-detail" id="selected-case-detail"></div>
+        <button class="btn btn-clear" id="clear-selection">Clear</button>
+      </div>
+    </section>
+
+    <!-- Step 2: Configuration -->
+    <section class="step disabled" id="step-config">
+      <div class="step-header">
+        <span class="step-number">2</span>
+        <h2>Configure</h2>
+      </div>
+      <p class="step-desc">Choose which AI-generations to explore. Your API keys go in Colab Secrets. This site never stores them.</p>
+
+      <div class="config-options">
+        <label class="config-option">
+          <input type="checkbox" id="opt-gpt55" checked>
+          <div class="option-info">
+            <strong>Closed LMM 1</strong>
+            <span class="option-detail">Requires: OpenAI API key</span>
+          </div>
+        </label>
+        <label class="config-option">
+          <input type="checkbox" id="opt-gemini">
+          <div class="option-info">
+            <strong>Closed LMM 2</strong>
+            <span class="option-detail">Requires: Google AI API key</span>
+          </div>
+        </label>
+        <label class="config-option" id="opt-hybrid-row">
+          <input type="checkbox" id="opt-hybrid" disabled>
+          <div class="option-info">
+            <strong>Add human/machine hybrid</strong>
+            <span class="option-detail">Requires: OpenRouter API key</span>
+          </div>
+        </label>
+        <div class="hybrid-model-panel" id="hybrid-model-panel" style="display:none">
+          <div class="model-picker-header">
+            <label>Synthesis model</label>
+            <span class="model-selected-name" id="model-selected-name">none selected</span>
+          </div>
+          <input
+            type="text"
+            id="model-search"
+            class="search-input model-search-input"
+            placeholder="Search models..."
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <div class="model-list-container" id="model-list-container">
+            <div class="model-list" id="model-list"></div>
+          </div>
+          <input type="hidden" id="hybrid-model" value="">
+        </div>
+      </div>
+
+      <div class="config-advanced" id="config-advanced">
+        <button class="btn btn-text" id="toggle-advanced">Advanced settings</button>
+        <div class="advanced-panel" id="advanced-panel" style="display:none">
+          <div class="config-row">
+            <label for="slice-interval">Slice interval</label>
+            <select id="slice-interval">
+              <option value="2">Every 2nd slice</option>
+              <option value="3" selected>Every 3rd slice</option>
+              <option value="4">Every 4th slice</option>
+              <option value="5">Every 5th slice</option>
+            </select>
+          </div>
+          <div class="config-row">
+            <label for="planes">Imaging planes</label>
+            <select id="planes">
+              <option value="3plane" selected>3-plane (axial + sagittal + coronal)</option>
+              <option value="2plane">2-plane (axial + coronal)</option>
+              <option value="axial">Axial only</option>
+            </select>
+          </div>
+          <div class="config-row">
+            <label for="windows">CT windows</label>
+            <select id="windows">
+              <option value="4window" selected>4-window (soft tissue, liver, lung, bone)</option>
+              <option value="soft">Soft tissue only</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Prerequisites -->
+    <section class="step disabled" id="step-prereqs">
+      <div class="step-header">
+        <span class="step-number">3</span>
+        <h2>Prerequisites</h2>
+      </div>
+      <p class="step-desc"></p>
+
+      <div class="checklist">
+        <label class="check-item">
+          <input type="checkbox" id="check-google">
+          <span>I have a <a href="https://accounts.google.com" target="_blank" rel="noopener">Google account</a> to run the Colab notebook</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="check-rua">
+          <span>I have signed the <a href="https://stanfordaimi.azurewebsites.net/datasets/60b9c7ff-877b-48ce-96c3-0194c8205c40" target="_blank" rel="noopener">Open Science Provider Research Use Agreement</a></span>
+        </label>
+        <div class="check-item" id="check-openrouter-row">
+          <input type="checkbox" id="check-openrouter" disabled>
+          <span id="openrouter-status">OpenRouter — <button class="btn btn-small" id="openrouter-connect-btn">Connect</button></span>
+        </div>
+        <label class="check-item" id="check-openai-row">
+          <input type="checkbox" id="check-openai">
+          <span>I have an <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI API key</a></span>
+        </label>
+        <label class="check-item" id="check-gemini-row">
+          <input type="checkbox" id="check-gemini">
+          <span>I have a <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI API key</a></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Step 4: Launch -->
+    <section class="step disabled" id="step-launch">
+      <div class="step-header">
+        <span class="step-number">4</span>
+        <h2>Launch notebook</h2>
+      </div>
+      <p class="step-desc"></p>
+
+      <button class="btn btn-primary" id="launch-btn" disabled>
+        <span id="launch-btn-text">Launch in Google Colab</span>
+      </button>
+
+      <div class="session-info" id="session-info" style="display:none">
+        <div class="session-token-row">
+          <label>Session token</label>
+          <code id="session-token-display"></code>
+          <button class="btn btn-small" id="copy-token-btn">Copy</button>
+        </div>
+        <p class="session-hint">Paste this into <code>SESSION_TOKEN</code> in the notebook's first cell, then <strong>Runtime → Run all</strong>.</p>
+      </div>
+
+    </section>
+
+    <!-- Step 5: References -->
+    <section class="step" id="step-refs">
+      <div class="step-header">
+        <span class="step-number">5</span>
+        <h2>References</h2>
+      </div>
+      <p class="step-desc"></p>
+
+      <div class="references">
+        <a href="https://doi.org/10.1038/s41586-026-10181-8" target="_blank" rel="noopener">doi.org/10.1038/s41586-026-10181-8</a>
+        <a href="https://arxiv.org/abs/2511.17803" target="_blank" rel="noopener">arXiv:2511.17803</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer"></footer>
+
+  <script src="app.js?v=6"></script>
+</body>
+</html>

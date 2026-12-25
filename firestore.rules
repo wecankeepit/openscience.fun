@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // A job holds only settings, never a key or any report text.
+    // Whoever has the token can open that one job. Nobody can list jobs, change them or delete them.
+    match /jobs/{token} {
+      allow get: if true;
+      allow list, update, delete: if false;
+      allow create: if token.size() >= 16
+        && request.resource.data.keys().hasOnly(['caseId', 'generateMerlin', 'generateGpt55', 'generateGemini',
+          'generateHybrid', 'hybridModel', 'settings', 'status', 'createdAt']);
+    }
+  }
+}

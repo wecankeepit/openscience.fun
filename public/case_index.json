@@ -1,0 +1,20 @@
+[
+ {
+  "id": "CASE-00001",
+  "title": "Made-up sample case 1: routine abdominal scan",
+  "wc": 0,
+  "yc": 0
+ },
+ {
+  "id": "CASE-00002",
+  "title": "Made-up sample case 2: follow-up scan",
+  "wc": 0,
+  "yc": 0
+ },
+ {
+  "id": "CASE-00003",
+  "title": "Made-up sample case 3: scan with contrast",
+  "wc": 0,
+  "yc": 0
+ }
+]
