@@ -1,0 +1,199 @@
+[
+ {
+  "id": "a001",
+  "date": "2026-05-05",
+  "approximate": true,
+  "subject": "human",
+  "text": "The human has a guess and wants to test it. A general AI model that can look at pictures might read a scan better than one that was built for nothing else. The report that a radiologist wrote about the same scan is to be the measure.",
+  "about": [
+   {
+    "part": "title"
+   },
+   {
+    "part": "configure"
+   }
+  ]
+ },
+ {
+  "id": "a002",
+  "date": "2026-05-05",
+  "subject": "human",
+  "text": "For this one needs scans that were released for research together with their reports. The human looks for a single pair first, so that they can begin at all.",
+  "about": [
+   {
+    "part": "select"
+   },
+   {
+    "part": "references"
+   }
+  ]
+ },
+ {
+  "id": "a003",
+  "date": "2026-05-05",
+  "approximate": true,
+  "subject": "human",
+  "text": "A specialized model may be too big for an ordinary computer. It doesn’t matter to the human if it takes long, as long as it runs, and a rented computer would be just as good.",
+  "about": [
+   {
+    "part": "notebook"
+   }
+  ]
+ },
+ {
+  "id": "a004",
+  "date": "2026-05-06",
+  "subject": "human",
+  "text": "Two reports in free prose are hard to compare. So both are asked the same fixed list of questions, each to be answered with yes or no. When some of the questions are left without an answer, the human has everything done once more.",
+  "about": [
+   {
+    "part": "notebook"
+   },
+   {
+    "part": "reports"
+   }
+  ]
+ },
+ {
+  "id": "a005",
+  "date": "2026-05-16",
+  "subject": "human",
+  "text": "A bare yes or no often loses what matters most. If anything at all speaks for a yes, the model is to write down first what is in favor of it and what is against it. Only after that does it decide.",
+  "about": [
+   {
+    "part": "notebook"
+   },
+   {
+    "part": "reports"
+   }
+  ]
+ },
+ {
+  "id": "a006",
+  "date": "2026-05-16",
+  "subject": "human",
+  "text": "What can’t be decided for certain should be recognizable as such. Beside its answer the model names what else it could be. The human deliberately avoids the medical term for this, because it could lead the model to think along lines that are too narrow.",
+  "about": [
+   {
+    "part": "notebook"
+   },
+   {
+    "part": "reports"
+   }
+  ]
+ },
+ {
+  "id": "a007",
+  "date": "2026-05-25",
+  "subject": "human",
+  "text": "The human asks how a scan is usually shown when it is seen from the side. What is on the left there and what on the right, and what comes first if one leafs through it?",
+  "about": [
+   {
+    "part": "advanced"
+   }
+  ]
+ },
+ {
+  "id": "a008",
+  "date": "2026-05-28",
+  "subject": "human",
+  "text": "How does one tell which of two reports is better? The human doesn’t think of a mark for the whole. First the places are to be found where the two really differ, with the words of each. Then one goes back to the pictures and judges, place by place, which of the two comes closer to the truth.",
+  "about": [
+   {
+    "part": "reports"
+   },
+   {
+    "part": "hybrid"
+   }
+  ]
+ },
+ {
+  "id": "a009",
+  "date": "2026-05-28",
+  "subject": "human",
+  "text": "Of all the differences the one that means most for the patient is to be taken out first.",
+  "about": [
+   {
+    "part": "reports"
+   }
+  ]
+ },
+ {
+  "id": "a010",
+  "date": "2026-05-28",
+  "subject": "human",
+  "text": "The human also asks which ways of comparing suit only one kind of picture, and which would work for any kind.",
+  "about": [
+   {
+    "part": "reports"
+   },
+   {
+    "part": "title"
+   }
+  ]
+ },
+ {
+  "id": "a011",
+  "date": "2026-05-30",
+  "subject": "human",
+  "text": "It counts as a difference, too, if one report says something and the other doesn’t mention it at all. The human works on the wording until this is clear.",
+  "about": [
+   {
+    "part": "reports"
+   }
+  ]
+ },
+ {
+  "id": "a012",
+  "date": "2026-05-30",
+  "subject": "human",
+  "text": "By now all of it runs on the human’s own computer. A scan is turned into pages that a model can look at, and out of several requests a written report comes about. The general model convinces the human more than the specialized one.",
+  "about": [
+   {
+    "part": "notebook"
+   },
+   {
+    "part": "configure"
+   }
+  ]
+ },
+ {
+  "id": "a013",
+  "date": "2026-05-30",
+  "subject": "human",
+  "text": "Now others should be able to use it. It could be a website that leads through it step by step, or a notebook that runs in Google’s cloud. The website can be designed more freely, and the notebook has strong computers behind it. In the end there are both, a page for choosing and a notebook for the work.",
+  "about": [
+   {
+    "part": "launch"
+   },
+   {
+    "part": "notebook"
+   }
+  ]
+ },
+ {
+  "id": "a014",
+  "date": "2026-05-30",
+  "subject": "human",
+  "text": "If many people use the same notebook, who pays for the computing? The human wants to know this before they share it. Now each person works in a copy of their own and with their own keys.",
+  "about": [
+   {
+    "part": "prerequisites"
+   },
+   {
+    "part": "launch"
+   }
+  ]
+ },
+ {
+  "id": "a015",
+  "date": "2026-12-25",
+  "subject": "human",
+  "text": "What the software does should be in the foreground, the human says, and how others could use it or change it for something of their own.",
+  "about": [
+   {
+    "part": "title"
+   }
+  ]
+ }
+]

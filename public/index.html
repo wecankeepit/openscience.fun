@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 </head>
@@ -45,10 +45,10 @@
       </div>
 
       <div class="case-list-container">
-        <div class="case-list" id="case-list"></div>
+        <div class="case-list" id="case-list" data-private></div>
       </div>
 
-      <div class="selected-case" id="selected-case" style="display:none">
+      <div class="selected-case" id="selected-case" data-private style="display:none">
         <div class="selected-case-header">Selected case</div>
         <div class="selected-case-detail" id="selected-case-detail"></div>
         <button class="btn btn-clear" id="clear-selection">Clear</button>
@@ -180,7 +180,7 @@
         <span id="launch-btn-text">Launch in Google Colab</span>
       </button>
 
-      <div class="session-info" id="session-info" style="display:none">
+      <div class="session-info" id="session-info" data-private style="display:none">
         <div class="session-token-row">
           <label>Session token</label>
           <code id="session-token-display"></code>
@@ -210,6 +210,6 @@
   <!-- Footer -->
   <footer class="app-footer"></footer>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

@@ -1,0 +1,17 @@
+{
+  "parts": {
+    "title": { "at": ".logo", "side": "after", "name": "openscience.fun", "whole": true },
+    "prompt-box": { "at": "wikiware-box .spot", "side": "after", "name": "the box at the bottom", "control": true, "corner": false },
+    "select": { "at": "#step-search h2", "side": "after", "name": "choosing a case" },
+    "configure": { "at": "#step-config h2", "side": "after", "name": "choosing which reports to make" },
+    "hybrid": { "at": "#opt-hybrid-row strong", "side": "after", "name": "the human/machine hybrid" },
+    "advanced": { "at": "#toggle-advanced", "side": "after", "name": "the advanced settings" },
+    "prerequisites": { "at": "#step-prereqs h2", "side": "after", "name": "what one needs first" },
+    "launch": { "at": "#step-launch h2", "side": "after", "name": "opening the notebook" },
+    "references": { "at": "#step-refs h2", "side": "after", "name": "the references" },
+    "notebook": { "name": "the notebook" },
+    "reports": { "name": "the reports" },
+    "privacy": { "name": "what stays private" },
+    "cost": { "name": "what it costs" }
+  }
+}

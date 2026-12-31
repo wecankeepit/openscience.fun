@@ -10,8 +10,11 @@ You pick a case on a small web page, choose a model and open a notebook in Googl
 
 | Folder | What it does |
 |---|---|
-| `public/` | The web page: find a case, choose settings, start a session. Plain HTML, CSS and JavaScript with no build step |
+| `public/` | The web page: find a case, choose settings, start a session. Plain HTML, CSS and JavaScript |
 | `notebook/` | The Colab notebook: scan to images, images to report, comparison, combined report |
+| `functions/` | The server part of the prompt box at the foot of the page |
+| `annotations.json`, `story.parts.json` | How the site came to be, shown behind small question marks, and where each mark stands |
+| `build.mjs`, `site.json` | Make `dist/`, the folder that goes online |
 | `firestore.rules` | Lets a session be opened only by someone who has its token |
 
 ## What's not here
@@ -30,7 +33,9 @@ Before you use real reports, check that your data agreement lets you send them t
 2. In `notebook/openscience_fun.ipynb`, replace `your-firebase-web-api-key` and `your-project-id` with the same values.
 3. Upload the notebook to Google Drive, share it, and put its ID in `COLAB_NOTEBOOK_URL` in `public/app.js`.
 4. For the comparison step, deploy [hilink](https://github.com/wecankeepit/hilink) and put its address in `CONTRASTR_API` in the notebook. Without it, the notebook still writes the AI report.
-5. Run `npx firebase-tools deploy`.
+5. Run `node build.mjs`, then `npx firebase-tools deploy --only hosting,firestore`.
+
+**The prompt box** at the foot of the page is optional; with an empty `server` in `site.json` it is left out. To have it, put your site's address and `https://us-central1-your-project.cloudfunctions.net/openscienceBox` in `site.json`, put `OPENROUTER_SEAL=` and 64 random hexadecimal characters in `functions/.env`, run `npm --prefix functions install` and `node build.mjs`, and deploy everything. It works with a visitor's own OpenRouter account, and with free AI if your own bloomwinnow is named under `gateway`. The case that is chosen and the list of cases are never sent.
 
 You can also skip the web page: set `OS_CASE_ID` in the notebook's second code cell to the dataset's own ID and run it from there.
 

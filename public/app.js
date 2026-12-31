@@ -162,15 +162,13 @@
     const code = params.get("code");
     if (!code) return false;
 
+    // Without a verifier the code isn't ours: the prompt box signs in with OpenRouter too, and reads its own.
+    const codeVerifier = sessionStorage.getItem("or_code_verifier");
+    if (!codeVerifier) return false;
+
     // Clean URL
     const cleanUrl = window.location.origin + window.location.pathname;
     window.history.replaceState({}, "", cleanUrl);
-
-    const codeVerifier = sessionStorage.getItem("or_code_verifier");
-    if (!codeVerifier) {
-      console.warn("[OAuth] Code present but no verifier.");
-      return false;
-    }
     sessionStorage.removeItem("or_code_verifier");
     sessionStorage.removeItem("or_callback_url");
 
