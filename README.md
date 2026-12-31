@@ -1,6 +1,6 @@
 # openscience.fun
 
-Compare a radiologist's CT report with one written by an AI model, finding by finding, using open research data.
+**Paint the target first.** Decide what counts before anyone looks: the same fixed questions go to a person's report and to an AI model's, and the two are compared finding by finding, using open research data.
 
 You pick a case on a small web page, choose a model and open a notebook in Google Colab. The notebook fetches that one scan, has the model read it against a checklist, writes a report with page references to the images, and compares it with the human report. It can also judge each difference against the images and build a combined report from the better parts of both.
 
